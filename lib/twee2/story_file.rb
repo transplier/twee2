@@ -21,7 +21,7 @@ module Twee2
 
     # Loads the StoryFile with the given name
     def initialize(filename)
-      raise(StoryFileNotFoundException) if !File::exists?(filename)
+      raise(StoryFileNotFoundException) if !File::exist?(filename)
       @passages, current_passage = {}, nil
       @child_story_files = []
 
@@ -38,7 +38,7 @@ module Twee2
         elsif in_story_includes_section && (line.strip != '')
           child_file = line.strip
           # include a file here because we're in the StoryIncludes section
-          if File::exists?(child_file)
+          if File::exist?(child_file)
             lines.push(*File::read(child_file).split(/\r?\n/)) # add it on to the end
             child_story_files.push(child_file)
           else
@@ -47,7 +47,7 @@ module Twee2
         elsif line =~ /^( *)::@include (.*)$/
           # include a file here because an @include directive was spotted
           prefix, filename = $1, $2.strip
-          if File::exists?(filename)
+          if File::exist?(filename)
             lines[i,1] = File::read(filename).split(/\r?\n/).map{|l|"#{prefix}#{l}"} # insert in-place, with prefix of appropriate amount of whitespace
             i-=1 # process this line again, in case of ::@include nesting
           else
