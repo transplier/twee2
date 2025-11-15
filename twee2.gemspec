@@ -39,7 +39,7 @@ Gem::Specification.new do |spec|
   # migration guide or path was offered.
   spec.add_runtime_dependency 'haml', '~> 5.0'
   spec.add_runtime_dependency 'nokogiri', '~> 1.13'
-  spec.add_runtime_dependency 'sass', '~> 3.7'
+  spec.add_runtime_dependency 'sassc', '~> 2.4'
   spec.add_runtime_dependency 'thor', '~> 1.4'
   spec.add_runtime_dependency 'tilt', '~> 2.0', '>= 2.0.1'
   spec.add_runtime_dependency 'optimist', '~> 3.0'

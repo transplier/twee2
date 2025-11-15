@@ -1,7 +1,7 @@
 require 'rubygems'
 require 'haml'
 require 'coffee_script'
-require 'sass'
+require 'sassc'
 require 'builder'
 
 module Twee2
@@ -132,10 +132,10 @@ module Twee2
         end
         # SASS / SCSS
         if @passages[k][:tags].include? 'sass'
-          @passages[k][:content] =  Sass::Engine.new(@passages[k][:content], :syntax => :sass).render
+          @passages[k][:content] = SassC::Engine.new(@passages[k][:content], syntax: :sass).render
         end
         if @passages[k][:tags].include? 'scss'
-          @passages[k][:content] =  Sass::Engine.new(@passages[k][:content], :syntax => :scss).render
+          @passages[k][:content] = SassC::Engine.new(@passages[k][:content], syntax: :scss).render
         end
       end
     end
