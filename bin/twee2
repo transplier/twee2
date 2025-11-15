@@ -7,6 +7,11 @@ class Twee2CLI < Thor
   map '-h' => :help
   map '--help' => :help
 
+  # Maintain backward compatibility with Thor's exit behavior
+  def self.exit_on_failure?
+    true
+  end
+
   desc 'build [INPUT] [OUTPUT]', 'compiles a Twee-like file into Twee2-like output'
   method_option :format, type: :string, default: Twee2::DEFAULT_FORMAT
   def build(input, output)
