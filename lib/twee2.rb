@@ -54,7 +54,7 @@ module Twee2
     puts "Watching #{input} and included children"
     watch_files = build_config.story_file.child_story_files
     watch_files.unshift(input)
-    FileWatcher.new(watch_files).watch do |filename|
+    Filewatcher.new(watch_files).watch do |filename|
       puts "#{filename} changed. Recompiling #{output}"
       build(input, output, options)
     end

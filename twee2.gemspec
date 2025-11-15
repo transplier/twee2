@@ -23,21 +23,24 @@ Gem::Specification.new do |spec|
   spec.test_files    = spec.files.grep(%r{^(test|spec|features)/})
   spec.require_paths = ["lib"]
 
-  spec.required_ruby_version = '~> 2'
+  spec.required_ruby_version = '>= 3.2'
 
-  spec.add_development_dependency 'rake', '~> 10'
-  spec.add_development_dependency 'middleman', '>= 3.4.0'
+  spec.add_development_dependency 'rake', '~> 13.0'
+  spec.add_development_dependency 'middleman', '>= 4.0'
 
   spec.add_runtime_dependency 'builder', '~> 3.2', '>= 3.2.2'
-  spec.add_runtime_dependency 'bundler', '~> 1.6'
+  spec.add_runtime_dependency 'bundler', '>= 1.6'
   spec.add_runtime_dependency 'coffee-script', '~> 2.4', '>= 2.4.1'
   spec.add_runtime_dependency 'coffee-script-source', '~> 1.9', '>= 1.9.1.1'
   spec.add_runtime_dependency 'execjs', '~> 2.6', '>= 2.6.0'
-  spec.add_runtime_dependency 'filewatcher', '~> 0.5', '>= 0.5.2'
-  spec.add_runtime_dependency 'haml', '~> 4.0', '>= 4.0.7'
-  spec.add_runtime_dependency 'nokogiri', '~> 1.6', '>= 1.6.6.2'
-  spec.add_runtime_dependency 'sass', '~> 3.2', '>= 3.2.19'
-  spec.add_runtime_dependency 'thor', '~> 0.19', '>= 0.19.1'
+  spec.add_runtime_dependency 'filewatcher', '~> 2.1'
+  
+  # HAML 6 removed helpers (such as `succeed`) we depend on. No
+  # migration guide or path was offered.
+  spec.add_runtime_dependency 'haml', '~> 5.0'
+  spec.add_runtime_dependency 'nokogiri', '~> 1.13'
+  spec.add_runtime_dependency 'sass', '~> 3.7'
+  spec.add_runtime_dependency 'thor', '~> 1.4'
   spec.add_runtime_dependency 'tilt', '~> 2.0', '>= 2.0.1'
-  spec.add_runtime_dependency 'trollop', '~> 2.1', '>= 2.1.2'
+  spec.add_runtime_dependency 'optimist', '~> 3.0'
 end
