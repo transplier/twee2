@@ -27,6 +27,7 @@ Gem::Specification.new do |spec|
 
   spec.add_development_dependency 'rake', '~> 13.0'
   spec.add_development_dependency 'middleman', '>= 4.0'
+  spec.add_development_dependency 'middleman-sprockets', '~> 4.0'
 
   spec.add_runtime_dependency 'builder', '~> 3.2', '>= 3.2.2'
   spec.add_runtime_dependency 'bundler', '>= 1.6'

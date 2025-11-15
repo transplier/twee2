@@ -1,3 +1,6 @@
+# Require the sprockets extension
+require 'middleman-sprockets'
+
 ###
 # Compass
 ###
@@ -6,6 +9,9 @@
 # compass_config do |config|
 #   config.output_style = :compact
 # end
+
+# Activate Sprockets for asset pipeline
+activate :sprockets
 
 ###
 # Page options, layouts, aliases and proxies
